@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Schedule</h1>
+
+<div class="card">
+  <h2>Generate slots</h2>
+  <form method="post" action="/schedule/generate">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+    <label>Date from</label>
+    <input name="date_from" type="date" required />
+    <label>Date to</label>
+    <input name="date_to" type="date" required />
+    <button type="submit">Generate</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Slots for {{ selected_date }}</h2>
+  <form method="get" action="/schedule">
+    <label>Select date</label>
+    <input name="date" type="date" value="{{ selected_date }}" />
+    <button type="submit">Show</button>
+  </form>
+
+  {% if slots %}
+  <table>
+    <tr><th>ID</th><th>Time</th><th>Status</th><th>Action</th></tr>
+    {% for s in slots %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.time }}</td>
+        <td>{{ s.status }}</td>
+        <td>
+          <form method="post" action="/schedule/set-status" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="slot_id" value="{{ s.id }}" />
+            <input type="hidden" name="date" value="{{ selected_date }}" />
+            <select name="status">
+              <option value="available" {% if s.status.value == "available" %}selected{% endif %}>available</option>
+              <option value="blocked" {% if s.status.value == "blocked" %}selected{% endif %}>blocked</option>
+              <option value="booked" {% if s.status.value == "booked" %}selected{% endif %}>booked</option>
+            </select>
+            <button type="submit">Set</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No slots. Generate first.</p>
+  {% endif %}
+</div>
+{% endblock %}

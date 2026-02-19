@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admins (Telegram)</h1>
+
+<div class="card">
+  <h2>Create</h2>
+  <form method="post" action="/admins/create">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+    <label>tg_id</label>
+    <input name="tg_id" type="number" required />
+    <label>Name</label>
+    <input name="name" type="text" required />
+    <label><input name="is_active" type="checkbox" checked /> Active</label>
+    <button type="submit">Create</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>List</h2>
+  {% if items %}
+  <table>
+    <tr><th>ID</th><th>tg_id</th><th>Name</th><th>Active</th><th>Actions</th></tr>
+    {% for i in items %}
+      <tr>
+        <td>{{ i.id }}</td>
+        <td>
+          <form method="post" action="/admins/update" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="id" value="{{ i.id }}" />
+            <input name="tg_id" type="number" value="{{ i.tg_id }}" />
+            <input name="name" type="text" value="{{ i.name }}" />
+            <label><input name="is_active" type="checkbox" {% if i.is_active %}checked{% endif %}/> active</label>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+        <td>{{ i.tg_id }}</td>
+        <td>{{ i.name }}</td>
+        <td>{{ i.is_active }}</td>
+        <td>
+          <form method="post" action="/admins/delete">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="id" value="{{ i.id }}" />
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No admins.</p>
+  {% endif %}
+</div>
+{% endblock %}

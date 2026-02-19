@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Today: <b>{{ today }}</b></p>
+
+<div class="card">
+  <h2>Appointments today</h2>
+  {% if appointments_today %}
+  <table>
+    <tr><th>ID</th><th>User ID</th><th>Slot ID</th><th>Phone</th><th>Status</th></tr>
+    {% for a in appointments_today %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.user_id }}</td>
+        <td>{{ a.time_slot_id }}</td>
+        <td>{{ a.phone }}</td>
+        <td>{{ a.status }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No appointments.</p>
+  {% endif %}
+</div>
+{% endblock %}

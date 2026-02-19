@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Body Types</h1>
+
+<div class="card">
+  <h2>Create</h2>
+  <form method="post" action="/body-types/create">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+    <label>Name</label>
+    <input name="name" type="text" required />
+    <label><input name="is_active" type="checkbox" checked /> Active</label>
+    <button type="submit">Create</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>List</h2>
+  {% if items %}
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Active</th><th>Actions</th></tr>
+    {% for i in items %}
+      <tr>
+        <td>{{ i.id }}</td>
+        <td>
+          <form method="post" action="/body-types/update" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="id" value="{{ i.id }}" />
+            <input name="name" type="text" value="{{ i.name }}" />
+            <label><input name="is_active" type="checkbox" {% if i.is_active %}checked{% endif %} /> active</label>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+        <td>{{ i.is_active }}</td>
+        <td>
+          <form method="post" action="/body-types/delete">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="id" value="{{ i.id }}" />
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No items.</p>
+  {% endif %}
+</div>
+{% endblock %}

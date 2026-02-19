@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Carwash Admin</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">Carwash Admin</div>
+      {% if session %}
+      <nav class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/schedule">Schedule</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/body-types">Body Types</a>
+        <a href="/admins">Admins</a>
+        <a href="/broadcasts">Broadcasts</a>
+      </nav>
+      <form method="post" action="/logout" class="logout">
+        <button type="submit">Logout</button>
+      </form>
+      {% endif %}
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

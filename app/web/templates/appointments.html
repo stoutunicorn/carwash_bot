@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Appointments</h1>
+
+<div class="card">
+  <form method="get" action="/appointments">
+    <label>Date</label>
+    <input name="date" type="date" value="{{ date }}" />
+    <button type="submit">Filter</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>List</h2>
+  {% if appointments %}
+  <table>
+    <tr><th>ID</th><th>User</th><th>Slot</th><th>Phone</th><th>Status</th><th>Created</th></tr>
+    {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.user_id }}</td>
+        <td>{{ a.time_slot_id }}</td>
+        <td>{{ a.phone }}</td>
+        <td>{{ a.status }}</td>
+        <td>{{ a.created_at }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No appointments.</p>
+  {% endif %}
+</div>
+{% endblock %}

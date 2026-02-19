@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Broadcasts</h1>
+
+<div class="card">
+  <h2>Create draft</h2>
+  <form method="post" action="/broadcasts/create">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+    <label>Text</label>
+    <textarea name="text" rows="5" required></textarea>
+    <label>Button text (optional)</label>
+    <input name="button_text" type="text" />
+    <label>Button url (optional)</label>
+    <input name="button_url" type="url" />
+    <button type="submit">Create</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>List</h2>
+  {% if items %}
+  <table>
+    <tr><th>ID</th><th>Status</th><th>Created</th><th>Sent</th><th>Actions</th></tr>
+    {% for i in items %}
+      <tr>
+        <td>{{ i.id }}</td>
+        <td>{{ i.status }}</td>
+        <td>{{ i.created_at }}</td>
+        <td>{{ i.sent_at }}</td>
+        <td>
+          <form method="post" action="/broadcasts/queue">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+            <input type="hidden" name="id" value="{{ i.id }}" />
+            <button type="submit">Queue</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No broadcasts.</p>
+  {% endif %}
+</div>
+{% endblock %}
